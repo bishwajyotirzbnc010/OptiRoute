@@ -166,12 +166,15 @@ def _evaluate_sequence(
         if poi.best_time_window == "anytime":
             window_match = "flexible"
             timing_bonus = 0.35
-            note = f"{leg_min} min transit · open access" if idx > 0 else "Starting point"
+            note = "Open access" if idx > 0 else "Starting point"
         elif overlap >= min(20, dur * 0.4):
             window_match = "optimal"
             timing_bonus = 1.6
             if poi.best_time_window == "golden_hour":
-                note = f"Aligned with golden hour ({solar['evening_golden_start']}–{solar['evening_golden_end']})"
+                if ideal_start < 12 * 60:
+                    note = f"Aligned with morning golden hour ({solar['morning_golden_start']}–{solar['morning_golden_end']})"
+                else:
+                    note = f"Aligned with golden hour ({solar['evening_golden_start']}–{solar['evening_golden_end']})"
             elif poi.best_time_window == "sunset":
                 note = f"Timed for sunset at {solar['sunset']}"
             elif poi.best_time_window == "sunrise":
@@ -294,7 +297,7 @@ def generate_geo_temporal_itinerary(
         if overlap >= 25 or poi.id in priority_ids:
             feasible.append(poi)
 
-    if not feasible:
+    if not feasible and not strict_custom_only:
         feasible = list(pois)
 
     # Rank pool to top 8 candidates so combinatorial search stays <50ms
