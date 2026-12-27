@@ -10,6 +10,7 @@ import LoginPage from './pages/LoginPage'
 import ProfilePage from './pages/ProfilePage'
 import RegisterPage from './pages/RegisterPage'
 import ReviewsPage from './pages/ReviewsPage'
+import PlannerPage from './pages/PlannerPage'
 
 function UpcomingLayerPage({ title, description }) {
   return (
@@ -68,10 +69,7 @@ export default function App() {
               path="/planner"
               element={
                 <ProtectedRoute>
-                  <UpcomingLayerPage
-                    title="Plan itinerary"
-                    description="Geo-temporal route optimizer and interactive map"
-                  />
+                  <PlannerPage/>
                 </ProtectedRoute>
               }
             />
